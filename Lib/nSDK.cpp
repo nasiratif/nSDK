@@ -81,7 +81,7 @@ cSurface* FUSION_API nSDK::CreatePNGIcon(mv* mV, LPCTSTR lpResName)
 	HGLOBAL hResGlobal;
 
 	unsigned char* data;
-	size_t size;
+	std::size_t size;
 
 	std::vector<unsigned char> rawData;
 	unsigned long rawWidth, rawHeight;
@@ -225,7 +225,7 @@ long nSDK::ReturnString(RunDataBase* rdPtr, const tchar* str, bool copy)
 	auto len = _tcslen(str);
 	auto dest = (tchar*)callRunTimeFunction(rdPtr, RFUNCTION_GETSTRINGSPACE_EX, NULL, len);
 	if (dest)
-		memcpy(dest, str, len * sizeof(tchar));
+		std::memcpy(dest, str, len * sizeof(tchar));
 	else
 		return (long)_T("");
 
@@ -260,7 +260,7 @@ int32 FUSION_API nSDK::Exports::Initialize(mv* mV, int32 quiet)
 	numActions = numConditions = numExpressions = 0;
 
 #ifdef EXT_EDITOR
-	size_t byteSize;
+	std::size_t byteSize;
 	int16* ie;
 
 	// Create action infos events:
@@ -381,20 +381,20 @@ int32 FUSION_API nSDK::Exports::Initialize(mv* mV, int32 quiet)
 		numExpressions++;
 	// -----
 
-	size_t size;
+	std::size_t size;
 	// Write jumps:
 	// -----
 	size = (numActions + 1) * sizeof(*actionJumps);
 	actionJumps = (void**)malloc(size);
-	memset(actionJumps, 0x0, size);
+	std::memset(actionJumps, 0x0, size);
 
 	size = (numConditions + 1) * sizeof(*conditionJumps);
 	conditionJumps = (void**)malloc(size);
-	memset(conditionJumps, 0x0, size);
+	std::memset(conditionJumps, 0x0, size);
 
 	size = (numExpressions + 1) * sizeof(*expressionJumps);
 	expressionJumps = (void**)malloc(size);
-	memset(expressionJumps, 0x0, size);
+	std::memset(expressionJumps, 0x0, size);
 
 	for (const auto& act : actionDefinitions)
 		actionJumps[act.code] = act.funcPtr;
@@ -491,7 +491,7 @@ bool32 FUSION_API nSDK::Exports::GetProperties(mv* mV, Extension::EditData* edPt
 				propData.lCreateParam = (LPARAM)prop.creationParam;
 			}
 			auto& end = propDatas.emplace_back();
-			memset(&end, NULL, sizeof(end)); // Fusion expects the PropData array to end with all zeros
+			std::memset(&end, NULL, sizeof(end)); // Fusion expects the PropData array to end with all zeros
 
 			mvInsertProps(mV, edPtr, propDatas.data(), props.tab, props.insertAfter);
 		}
