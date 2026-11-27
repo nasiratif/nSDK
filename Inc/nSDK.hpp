@@ -31,6 +31,9 @@
 // Return the correct pointer to rAni as indicated in rCom
 // You must have the rCom structure declared in RunData!
 #define GET_RANI(rdPtr) (rAni*)(((uint8*)rdPtr) + rdPtr->rc.rcOffsetAnimation)
+
+// Return a pointer to the next A/C/E info struct
+#define IEV2_NEXT(ie) (infosEventsV2*)(((byte*)(ie) + sizeof(infosEventsV2)) + ((ie)->nParams * sizeof(int16) * 2))
 // -----
 
 // Everything related to your Fusion extension

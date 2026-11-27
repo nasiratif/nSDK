@@ -29,7 +29,21 @@ namespace nSDK
 
 #ifdef EXT_EDITOR
 
-HMENU CreateACEMenus(const std::vector<nSDK::ACEMenu>& menus, uint16_t idOffset)
+// The description of an A/C/E (number of parameters, parameter type, etc) is stored
+// in a struct called infosEventsV2 in the Fusion SDK.
+// This function returns a specific A/C/E's info struct from an array of them
+infosEventsV2* GetACEIEV2(infosEventsV2* ie, int16 code)
+{
+	if (!ie)
+		return nullptr;
+
+	while (ie->code != code)
+		ie = IEV2_NEXT(ie);
+	return ie;
+}
+
+// Creates the corresponding HMENUs for an ACEMenu vector
+HMENU CreateACEMenus(const std::vector<nSDK::ACEMenu>& menus, uint16 baseMenuID)
 {
 	auto hMenu = CreatePopupMenu();
 	for (const auto& ace : menus)
@@ -41,11 +55,11 @@ HMENU CreateACEMenus(const std::vector<nSDK::ACEMenu>& menus, uint16_t idOffset)
 		}
 		else if (ace.subMenus.empty())
 		{
-			AppendMenu(hMenu, MF_STRING | enabled, idOffset + ace.code, ace.name);
+			AppendMenu(hMenu, MF_STRING | enabled, baseMenuID + ace.code, ace.name);
 		}
 		else
 		{
-			auto hSubMenu = CreateACEMenus(ace.subMenus, idOffset);
+			auto hSubMenu = CreateACEMenus(ace.subMenus, baseMenuID);
 			AppendMenu(hMenu, MF_POPUP | enabled, (uintptr)hSubMenu, ace.name);
 		}
 	}
@@ -599,35 +613,17 @@ void FUSION_API nSDK::Exports::GetExpressionParam(mv* mV, int16 code, int16 para
 
 infosEventsV2* FUSION_API nSDK::Exports::GetActionInfos(mv* mV, int16 code)
 {
-	auto ie = (infosEventsV2*)actionInfosEvents;
-	if (!ie)
-		return nullptr;
-
-	while (ie->code != code)
-		ie = (infosEventsV2*)(((byte*)ie + sizeof(*ie)) + (ie->nParams * sizeof(int16) * 2));
-	return ie;
+	return GetACEIEV2((infosEventsV2*)actionInfosEvents, code);
 }
 
 infosEventsV2* FUSION_API nSDK::Exports::GetConditionInfos(mv* mV, int16 code)
 {
-	auto ie = (infosEventsV2*)conditionInfosEvents;
-	if (!ie)
-		return nullptr;
-
-	while (ie->code != code)
-		ie = (infosEventsV2*)(((byte*)ie + sizeof(*ie)) + (ie->nParams * sizeof(int16) * 2));
-	return ie;
+	return GetACEIEV2((infosEventsV2*)conditionInfosEvents, code);
 }
 
 infosEventsV2* FUSION_API nSDK::Exports::GetExpressionInfos(mv* mV, int16 code)
 {
-	auto ie = (infosEventsV2*)expressionInfosEvents;
-	if (!ie)
-		return nullptr;
-
-	while (ie->code != code)
-		ie = (infosEventsV2*)(((byte*)ie + sizeof(*ie)) + (ie->nParams * sizeof(int16) * 2));
-	return ie;
+	return GetACEIEV2((infosEventsV2*)expressionInfosEvents, code);
 }
 
 #endif
