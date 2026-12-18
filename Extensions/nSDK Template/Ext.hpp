@@ -15,7 +15,7 @@
 #define EXT_AUTHOR _T("Nassic :)")
 #define EXT_COPYRIGHT _T("\u00A9 Nasir \"Nassic\" W.")
 #define EXT_COMMENT _T("nSDK Template extension")
-#define EXT_HTTP _T("https://community.clickteam.com/user/36199-nasirfoxx/")
+#define EXT_HTTP _T("https://community.clickteam.com/member/893/")
 #define EXT_HELP_FILENAME _T("nSDK.chm")
 // If your extension depends on specific DLLs then you should define them here and Fusion will embed them automatically into the built app
 // The DLL files must be placed in the Fusion root folder, Extensions folder, and Data\Runtime
