@@ -14,10 +14,7 @@ long FUSION_API Extension::Expressions::GetCurrentImageIDFromObject(RunData* rdP
 		return 0;
 
 	auto roPtr = (RunObject*)rdPtr->rHo.hoAdRunHeader->rhObjectList[listIndex].oblOffset;
-	if (roPtr->roHo.hoOEFlags & OEFLAG_SPRITES)
-		return roPtr ? roPtr->roc.rcImage : 0;
-	else
-		return 0;
+	return roPtr && (roPtr->roHo.hoOEFlags & OEFLAG_SPRITES) ? roPtr->roc.rcImage : 0;
 }
 
 
