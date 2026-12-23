@@ -1,0 +1,143 @@
+#include "Ext.hpp"
+
+#if defined(EXT_EDITOR) && defined(EXT_USE_PNG_ICON)
+namespace Extension
+{
+	cSurface* pngIconSurf = nullptr;
+}
+#endif
+
+/*
+
+---------- GENERAL FUNCTIONS (EDITTIME & RUNTIME) ----------
+
+*/
+
+
+dword FUSION_API Extension::API::GetInfos(int32 info)
+{
+#pragma EXT_EXPORT_GETINFOS
+	switch (info)
+	{
+	case KGI_VERSION:
+		return EXT_VERSION2;
+	case KGI_PLUGIN:
+		return EXT_PLUGIN_VERSION1;
+	case KGI_PRODUCT:
+#if EXT_DEVONLY
+		return PRODUCT_VERSION_DEV;
+#else
+		return PRODUCT_VERSION_STANDARD;
+	case KGI_BUILD:
+		return EXT_MIN_BUILD;
+	case KGI_UNICODE:
+#ifdef _UNICODE
+		return TRUE;
+#else
+		return FALSE;
+#endif
+	default:
+		return 0;
+#endif
+	}
+}
+
+int16 FUSION_API Extension::API::GetRunObjectInfos(mv* mV, kpxRunInfos* infoPtr)
+{
+#pragma EXT_EXPORT_GETRUNOBJECTINFOS
+	infoPtr->identifier = EXT_FIX_IDENTIFIER(EXT_IDENTIFIER);
+	infoPtr->version = EXT_VERSION;
+
+	infoPtr->actions = nSDK::actionJumps;
+	infoPtr->conditions = nSDK::conditionJumps;
+	infoPtr->expressions = nSDK::expressionJumps;
+
+	infoPtr->numOfActions = nSDK::numActions;
+	infoPtr->numOfConditions = nSDK::numConditions;
+	infoPtr->numOfExpressions = nSDK::numExpressions;
+
+	infoPtr->editDataSize = sizeof(EditData);
+	infoPtr->editFlags = EXT_OEFLAGS;
+	infoPtr->editPrefs = EXT_OEPREFS;
+
+	infoPtr->windowProcPriority = EXT_WINDOWPROC_PRIORITY;
+	return TRUE;
+}
+
+
+const tchar** FUSION_API Extension::API::GetDependencies()
+{
+#pragma EXT_EXPORT_GETDEPENDENCIES
+	static const tchar* deps[] = EXT_DEPENDENCIES;
+	return deps;
+}
+
+
+int32 FUSION_API Extension::API::Initialize(mv* mV, int32 quiet)
+{
+#pragma EXT_EXPORT_INITIALIZE
+	auto ret = nSDK::Exports::Initialize(mV, quiet);
+
+#if defined(EXT_EDITOR) && defined(EXT_USE_PNG_ICON)
+	if (ret == 0)
+		pngIconSurf = nSDK::CreatePNGIcon(mV, MAKEINTRESOURCE(IDB_EXO_ICON));
+#endif
+	return ret;
+}
+
+int32 FUSION_API Extension::API::Free(mv* mV)
+{
+#pragma EXT_EXPORT_FREE
+
+#if defined(EXT_EDITOR) && defined(EXT_USE_PNG_ICON)
+	if (pngIconSurf)
+		DeleteSurface(pngIconSurf);
+#endif
+
+	return nSDK::Exports::Free(mV);
+}
+
+
+int32 FUSION_API Extension::API::LoadObject(mv* mV, const tchar* fileName, EditData* edPtr, int32 reserved)
+{
+#pragma EXT_EXPORT_LOADOBJECT
+	return 0;
+}
+
+void FUSION_API Extension::API::UnloadObject(mv* mV, EditData* edPtr, int32 reserved)
+{
+#pragma EXT_EXPORT_UNLOADOBJECT
+}
+
+
+HGLOBAL FUSION_API Extension::API::UpdateEditStructure(mv* mV, nSDK::EditDataBase* oldEdPtr)
+{
+#pragma EXT_EXPORT_UPDATEEDITSTRUCTURE
+	return NULL;
+}
+
+
+void FUSION_API Extension::API::UpdateFileNames(mv* mV, tchar* appName, EditData* edPtr, void (FUSION_API *lpfnUpdate)(tchar* appName, tchar* pathname))
+{
+#pragma EXT_EXPORT_UPDATEFILENAMES
+}
+
+
+/*
+int32 FUSION_API Extension::API::EnumElts(mv* mV, EditData* edPtr, ENUMELTPROC enumProc, ENUMELTPROC undoProc, LPARAM lp1, LPARAM lp2)
+{
+#pragma EXT_EXPORT_ENUMELTS
+	return 0;
+}
+*/
+
+/*
+
+---------- ENTRY POINT ----------
+
+*/
+
+bool32 WINAPI DllMain(HINSTANCE hinstDLL, dword fdwReason, void* lpvReserved)
+{
+	return nSDK::Exports::DllMain(hinstDLL, fdwReason, lpvReserved);
+}
