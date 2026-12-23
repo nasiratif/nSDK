@@ -25,7 +25,10 @@ IFT/
 DLL/
 Temp/
 
-# Private/proprietary stuff, hehe
+# GitHub releases
+Distributions/
+
+# Private files/silly tests
 *.private
 Private/
 
