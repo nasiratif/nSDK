@@ -2922,7 +2922,8 @@ typedef BOOL (* CALLTESTPOSITION) (headerObject*, int x, int y, int htFoot, int 
 #define callTestPosition(hoPtr, x, y, htFoot, planCol) ( (hoPtr->hoAdRunHeader)->rh4.rh4TestPosition(hoPtr, x, y, htFoot, planCol, 0) )
 
 typedef BYTE (* CALLGETJOYSTICK) (headerObject*, int);
-#define callGetJoystick(hoPtr, player) ( (hoPtr->hoAdRunHeader)->rh4.rh4Joystick(hoPtr, player) )
+// nSDK note: originally this had "rh4Joystick" but it's actually named "rh4GetJoystick"
+#define callGetJoystick(hoPtr, player) ( (hoPtr->hoAdRunHeader)->rh4.rh4GetJoystick(hoPtr, player) )
 
 typedef BOOL (* CALLCOLMASKTESTRECT) (headerObject*, int x, int y , int sx, int sy, int nLayer, int plan);
 #define callColMaskTestRect(hoPtr, x, y, sx, sy, nLayer, plan) ( (hoPtr->hoAdRunHeader)->rh4.rh4ColMaskTestRect(hoPtr, x, y, sx, sy, nLayer, plan) )

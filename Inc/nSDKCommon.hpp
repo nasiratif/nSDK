@@ -6,6 +6,7 @@
 #include <cmath>
 #include <vector>
 #include <algorithm>
+#include <functional>
 
 #define WIN32_LEAN_AND_MEAN
 #define NOMINMAX
