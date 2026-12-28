@@ -10,8 +10,8 @@
 void FUSION_API Extension::API::GetObjInfos(mv* mV, EditData* edPtr, tchar* ObjName, tchar* ObjAuthor, tchar* ObjCopyright, tchar* ObjComment, tchar* ObjHttp)
 {
 #pragma EXT_EXPORT_GETOBJINFOS
-	static const size_t length = 255 * sizeof(tchar);
-	static const size_t lengthComment = 1024 * sizeof(tchar);
+	static const std::size_t length = 255 * sizeof(tchar);
+	static const std::size_t lengthComment = 1024 * sizeof(tchar);
 
 	StringCbCopy(ObjName, length, EXT_NAME);
 	StringCbCopy(ObjAuthor, length, EXT_AUTHOR);
