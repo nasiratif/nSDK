@@ -223,9 +223,10 @@ long nSDK::ReturnString(RunDataBase* rdPtr, const tchar* str, bool copy)
 		return (long)str;
 
 	auto len = _tcslen(str);
-	auto dest = (tchar*)callRunTimeFunction(rdPtr, RFUNCTION_GETSTRINGSPACE_EX, NULL, len);
+	auto size = len * sizeof(tchar);
+	auto dest = (tchar*)callRunTimeFunction(rdPtr, RFUNCTION_GETSTRINGSPACE_EX, NULL, size);
 	if (dest)
-		std::memcpy(dest, str, len * sizeof(tchar));
+		std::memcpy(dest, str, size);
 	else
 		return (long)_T("");
 
