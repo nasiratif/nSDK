@@ -1,3 +1,4 @@
-All files here that don't begin with "nSDK" are sourced from Clickteam's official Fusion 2.5 SDK (https://www.clickteam.com/extensions-sdks#tabs-2).
-
-Those files are redistributed here under the same terms & conditions that Clickteam has given for them.
+All files in this directory that don't begin with 'nSDK' are not 
+covered under the BSD Zero license in the root directory of this 
+repository. Files not beginning with 'nSDK' are Copyright (c) 
+1992-2015 Clickteam SARL, all rights reserved.
